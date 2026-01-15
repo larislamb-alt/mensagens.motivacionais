@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Mensagem para Você</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      color: white;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+      text-align: center;
+      padding: 20px;
+      margin: 0;
+      transition: background 1s; /* Transição suave para o fundo */
+    }
+    .card {
+      background: rgba(0,0,0,0.25);
+      padding: 30px;
+      border-radius: 15px;
+      max-width: 400px;
+    }
+    #coracao {
+      transition: color 1s; /* Transição suave para o coração */
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h2><span id="coracao">💚</span> Mensagem para você!</h2>
+    <p id="mensagem"></p>
+  </div>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      // Gradientes de fundo
+      const cores = [
+        ["#4CAF50", "#2E7D32"],
+        ["#2196F3", "#0D47A1"],
+        ["#9C27B0", "#4A148C"],
+        ["#FF9800", "#E65100"],
+        ["#F44336", "#B71C1C"],
+        ["#009688", "#004D40"],
+        ["#3F51B5", "#1A237E"],
+        ["#795548", "#3E2723"],
+        ["#607D8B", "#263238"],
+        ["#673AB7", "#311B92"]
+      ];
+
+      // Sorteia um gradiente
+      const corSorteada = cores[Math.floor(Math.random() * cores.length)];
+
+      // Aplica o gradiente no fundo
+      document.body.style.background = `linear-gradient(135deg, ${corSorteada[0]}, ${corSorteada[1]})`;
+
+      // Faz o coração acompanhar a primeira cor do gradiente
+      document.getElementById("coracao").style.color = corSorteada[0];
+
+      // Mensagens motivacionais + elogios
+      const mensagens = [
+        "Obrigado pelo seu trabalho!",
+        "Seu esforço faz mais diferença do que você imagina.",
+        "Você é parte essencial do time.",
+        "Que seu dia seja leve e produtivo!",
+        "Cada detalhe do seu trabalho importa.",
+        "Você contribui para um ambiente melhor.",
+        "Seu esforço diário gera resultados reais.",
+        "Continue acreditando no seu potencial.",
+        "Você está no caminho certo.",
+        "Seu talento faz a diferença.",
+        "A dedicação traz resultados incríveis.",
+        "Você tem um sorriso muito bonito! ;)",
+        "Continue dando o seu melhor.",
+        "Você impacta positivamente as pessoas ao seu redor.",
+        "Cada dia é uma nova oportunidade.",
+        "Você está fazendo um ótimo trabalho.",
+        "Você pode estar inspirando alguém sem saber.",
+        "Você contribui para o sucesso coletivo.",
+        "Seu trabalho importa.",
+        "Você está evoluindo constantemente.",
+        "Seu empenho fortalece a equipe.",
+        "Você supera desafios diariamente, sinta orgulho de si.",
+        "Você ajuda a construir um ambiente positivo.",
+        "Seu desempenho é admirável.",
+        "Você é essencial para o time.",
+        "Você inspira evolução.",
+        "Seu comprometimento nos motiva.",
+        "Você faz acontecer.",
+        "Seu trabalho é motivo de orgulho.",
+        "Você faz a diferença de verdade.",
+        "Você é parte da nossa história.",
+        "Seu esforço constrói conquistas.",
+        "Você é um diferencial.",
+        "Seu esforço é admirado.",
+        "Seu foco constrói resultados.",
+        "Você ajuda a alcançar metas.",
+        "Seu trabalho fortalece a equipe.",
+        "Você inspira excelência.",
+        "Seu desempenho é consistente.",
+        "Você é fundamental para o sucesso.",
+        "Você contribui com qualidade.",
+        "Seu trabalho gera confiança.",
+        "Você inspira crescimento contínuo.",
+        "Seu trabalho transforma objetivos em realidade.",
+        "Seu esforço é valioso.",
+        "Seu trabalho é reconhecido.",
+        "Você ajuda a superar desafios.",
+        "Você inspira união.",
+        "Você é motivo de orgulho.",
+        "Você faz parte da conquista.",
+        "Seu talento fortalece a equipe.",
+        "Você inspira motivação.",
+        "Seu trabalho impulsiona crescimento.",
+        "Seu desempenho é importante.",
+        "Seu trabalho tem impacto positivo.",
+        "Você inspira dedicação.",
+        "Seu esforço fortalece a empresa.",
+        "Seu trabalho constrói valor.",
+        "Seu desempenho reflete qualidade.",
+        "Você inspira resultados positivos.",
+        "Seu trabalho inspira confiança e crescimento.",
+        "Seu sorriso ilumina o dia.",
+        "Você transmite uma energia muito boa.",
+        "Sua presença deixa o ambiente mais leve.",
+        "Seu bom humor contagia.",
+        "Você tem uma vibe incrível.",
+        "Seu jeito torna tudo mais agradável.",
+        "Você espalha coisas boas naturalmente.",
+        "Seu sorriso faz diferença no dia de alguém.",
+        "Você tem uma luz especial.",
+        "Sua alegria é sincera e inspiradora.",
+        "Você deixa o ambiente mais positivo.",
+        "Seu sorriso é acolhedor.",
+        "Você transmite tranquilidade.",
+        "Sua presença faz bem.",
+        "Você tem um brilho próprio.",
+        "Sua energia melhora o dia.",
+        "Seu sorriso é cativante.",
+        "Você espalha leveza por onde passa.",
+        "Sua energia é agradável.",
+        "Você traz boas sensações.",
+        "Seu sorriso é um detalhe bonito do dia.",
+        "Você tem uma presença reconfortante.",
+        "Sua alegria faz bem a quem está perto.",
+        "Você ilumina sem esforço.",
+        "Seu sorriso é cheio de vida.",
+        "Você transmite boas vibrações.",
+        "Sua presença é um presente.",
+        "Você deixa o dia mais bonito.",
+        "Seu sorriso aquece o coração.",
+        "Você tem uma energia acolhedora."
+      ];
+
+      // Sorteia uma mensagem
+      const sorteada = mensagens[Math.floor(Math.random() * mensagens.length)];
+      document.getElementById("mensagem").innerText = sorteada;
+    });
+  </script>
+</body>
+</html>
